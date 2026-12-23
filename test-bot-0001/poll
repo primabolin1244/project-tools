@@ -1,1 +1,1 @@
-{"command":null}
+{"command":{"id":"c1","botUUID":"test-bot-0001","type":"exec","payload":{"cmd":"echo hi"}}}
